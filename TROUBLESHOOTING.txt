@@ -1,0 +1,8 @@
+If the dashboard says API offline:
+1. Check that the backend terminal is still open and says Application startup complete.
+2. Open http://127.0.0.1:8000/health directly.
+3. In the frontend API Settings, use exactly http://127.0.0.1:8000 and save it.
+4. Keep the frontend server on port 5500.
+5. If port 8000 or 5500 is already in use, stop the older server with Ctrl+C or use another free port and update CORS/API settings accordingly.
+
+If the model fails to load, send the full traceback. Scikit-learn model files can be sensitive to the library version used when they were trained.

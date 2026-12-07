@@ -1,0 +1,15 @@
+{
+  "task": "Retrospective product credit/return-share ranking",
+  "label": "Credit/return share above 5% in Jul-Dec 2011; inputs before Jul 2011",
+  "n_products": 2321,
+  "n_train": null,
+  "n_test": 2321,
+  "folds": 5,
+  "positive_share": 0.096,
+  "roc_auc_model": 0.648,
+  "roc_auc_baseline_past_return_rate_only": 0.585,
+  "avg_precision_model": 0.187,
+  "avg_precision_baseline": 0.135,
+  "note": "Five-fold out-of-fold product scores; time-separated inputs and outcomes. Scores are uncalibrated, retrospective, and restricted to products with at least 20 sold units in both periods. Credits may include cancellations and physical returns. Not a live forecast.",
+  "cancellation_prediction": "Not built: no original-order link or fulfilment/return status. Separate cancellation and physical-return labels cannot be verified."
+}

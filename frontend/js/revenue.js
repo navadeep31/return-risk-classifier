@@ -1,0 +1,19 @@
+import {shell,setContent,loading,chart,fmtNum,fmtMoney,esc,errorBox} from './shared.js';
+import {revenueLoss,returnMetrics} from './api.js';
+shell('revenue','Returned value','Estimated credited/returned sales value by product and category.');
+setContent(loading('Loading revenue-loss analysis…'));
+const cls=l=>l==='High'?'risk-high':l==='Moderate'?'risk-moderate':l==='Low'?'risk-low':'';
+try{
+ const [d,m]=await Promise.all([revenueLoss(15),returnMetrics()]);
+ setContent(`<div class="notice">${esc(d.method)}</div>
+ <div class="stats"><article class="card stat"><div class="stat-top">Estimated returned value <span class="stat-icon">£</span></div><div class="stat-value">${fmtMoney(d.total_returned_value)}</div><div class="stat-foot">All merchandise products</div></article>
+ <article class="card stat"><div class="stat-top">Sales revenue <span class="stat-icon">▤</span></div><div class="stat-value">${fmtMoney(d.total_revenue)}</div><div class="stat-foot">Product-level totals</div></article>
+ <article class="card stat"><div class="stat-top">Share of revenue <span class="stat-icon">%</span></div><div class="stat-value">${d.share_of_revenue_pct}%</div><div class="stat-foot">Returned value ÷ revenue</div></article>
+ <article class="card stat"><div class="stat-top">Credit/return model ROC-AUC <span class="stat-icon">◈</span></div><div class="stat-value">${m.roc_auc_model}</div><div class="stat-foot">Baseline ${m.roc_auc_baseline_past_return_rate_only}</div></article></div>
+ <div class="grid-equal"><article class="card"><div class="card-head"><div><h3 class="card-title">Top products by returned value</h3></div></div><div class="chart-box"><canvas id="p"></canvas></div></article>
+ <article class="card"><div class="card-head"><div><h3 class="card-title">Categories by returned value</h3></div></div><div class="chart-box"><canvas id="c"></canvas></div></article></div>
+ <article class="card"><div class="card-head"><div><h3 class="card-title">Products with highest estimated returned value</h3></div></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Units returned</th><th>Credit/return share</th><th>Est. returned value</th><th>Risk</th></tr></thead><tbody>${d.top_products.map(x=>`<tr><td class="strong">${esc(x.ProductName)}<br><span class="muted">${esc(x.StockCode)}</span></td><td>${esc(x.Category)}</td><td>${fmtNum(x.TotalReturned)}</td><td>${Number(x.ReturnRate).toFixed(1)}%</td><td>${fmtMoney(x.ReturnedValue)}</td><td><span class="risk-label ${cls(x.RiskLevel)}">${esc(x.RiskLevel)}</span></td></tr>`).join('')}</tbody></table></div></article>
+ <article class="card"><div class="card-head"><div><h3 class="card-title">Retrospective model — validation</h3><div class="card-desc">${esc(m.label)}</div></div></div><div class="two-col"><div class="detail"><small>Out-of-fold products (${fmtNum(m.n_test)})</small><strong>ROC-AUC ${m.roc_auc_model} vs ${m.roc_auc_baseline_past_return_rate_only} using past return rate alone</strong></div><div class="detail"><small>Average precision</small><strong>${m.avg_precision_model} vs baseline ${m.avg_precision_baseline}</strong></div></div><div class="notice warn" style="margin-top:12px"><b>Cancellation prediction not built yet.</b> ${esc(m.cancellation_prediction)} ${esc(m.note)}</div></article>`);
+ chart('p','bar',{labels:d.top_products.slice(0,10).map(x=>x.ProductName.slice(0,22)),datasets:[{label:'£',data:d.top_products.slice(0,10).map(x=>x.ReturnedValue),backgroundColor:'#a887c3',borderRadius:5}]},{indexAxis:'y',plugins:{legend:{display:false}}});
+ chart('c','bar',{labels:d.by_category.map(x=>x.Category),datasets:[{label:'£',data:d.by_category.map(x=>x.ReturnedValue),backgroundColor:'#8d61b2',borderRadius:5}]},{indexAxis:'y',plugins:{legend:{display:false}}});
+}catch(e){setContent(errorBox(e))}

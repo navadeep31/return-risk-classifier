@@ -1,0 +1,293 @@
+{
+  "source_file": "online_retail.csv",
+  "raw_rows": 541909,
+  "clean_sales_rows": 224823,
+  "orders": 8487,
+  "registered_customers": 2989,
+  "revenue": 4600813.17,
+  "average_item_price": 3.8,
+  "cancelled_line_items": 4813,
+  "cancelled_invoices": 2261,
+  "monthly_revenue": [
+    {
+      "period": "2010-01",
+      "revenue": 58669.59
+    },
+    {
+      "period": "2010-02",
+      "revenue": 47596.42
+    },
+    {
+      "period": "2010-03",
+      "revenue": 46550.38
+    },
+    {
+      "period": "2010-05",
+      "revenue": 30908.67
+    },
+    {
+      "period": "2010-06",
+      "revenue": 54522.72
+    },
+    {
+      "period": "2010-07",
+      "revenue": 98413.26
+    },
+    {
+      "period": "2010-08",
+      "revenue": 44883.4
+    },
+    {
+      "period": "2010-09",
+      "revenue": 53055.19
+    },
+    {
+      "period": "2010-10",
+      "revenue": 58443.02
+    },
+    {
+      "period": "2010-12",
+      "revenue": 17125.65
+    },
+    {
+      "period": "2011-01",
+      "revenue": 257750.74
+    },
+    {
+      "period": "2011-02",
+      "revenue": 254183.75
+    },
+    {
+      "period": "2011-03",
+      "revenue": 269374.76
+    },
+    {
+      "period": "2011-04",
+      "revenue": 375029.95
+    },
+    {
+      "period": "2011-05",
+      "revenue": 376271.03
+    },
+    {
+      "period": "2011-06",
+      "revenue": 338921.87
+    },
+    {
+      "period": "2011-07",
+      "revenue": 429880.78
+    },
+    {
+      "period": "2011-08",
+      "revenue": 346447.52
+    },
+    {
+      "period": "2011-09",
+      "revenue": 463055.67
+    },
+    {
+      "period": "2011-10",
+      "revenue": 336309.52
+    },
+    {
+      "period": "2011-11",
+      "revenue": 402276.47
+    },
+    {
+      "period": "2011-12",
+      "revenue": 241142.81
+    }
+  ],
+  "top_countries": [
+    {
+      "country": "United Kingdom",
+      "revenue": 4030755.65
+    },
+    {
+      "country": "EIRE",
+      "revenue": 98906.73
+    },
+    {
+      "country": "Netherlands",
+      "revenue": 89232.96
+    },
+    {
+      "country": "Germany",
+      "revenue": 84130.59
+    },
+    {
+      "country": "France",
+      "revenue": 77508.98
+    },
+    {
+      "country": "Australia",
+      "revenue": 48859.71
+    },
+    {
+      "country": "Switzerland",
+      "revenue": 26812.51
+    },
+    {
+      "country": "Spain",
+      "revenue": 22669.2
+    }
+  ],
+  "top_products": [
+    {
+      "product": "PAPER CRAFT , LITTLE BIRDIE",
+      "quantity": 80995,
+      "revenue": 168469.6
+    },
+    {
+      "product": "DOTCOM POSTAGE",
+      "quantity": 291,
+      "revenue": 91173.0
+    },
+    {
+      "product": "REGENCY CAKESTAND 3 TIER",
+      "quantity": 6193,
+      "revenue": 78207.97
+    },
+    {
+      "product": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "quantity": 17903,
+      "revenue": 50587.35
+    },
+    {
+      "product": "JUMBO BAG RED RETROSPOT",
+      "quantity": 21495,
+      "revenue": 41365.4
+    },
+    {
+      "product": "PARTY BUNTING",
+      "quantity": 7527,
+      "revenue": 40674.78
+    },
+    {
+      "product": "PICNIC BASKET WICKER 60 PIECES",
+      "quantity": 61,
+      "revenue": 39619.5
+    },
+    {
+      "product": "PAPER CHAIN KIT 50'S CHRISTMAS",
+      "quantity": 9511,
+      "revenue": 31509.91
+    }
+  ],
+  "orders_by_hour": [
+    {
+      "hour": 0,
+      "orders": 0
+    },
+    {
+      "hour": 1,
+      "orders": 0
+    },
+    {
+      "hour": 2,
+      "orders": 0
+    },
+    {
+      "hour": 3,
+      "orders": 0
+    },
+    {
+      "hour": 4,
+      "orders": 0
+    },
+    {
+      "hour": 5,
+      "orders": 0
+    },
+    {
+      "hour": 6,
+      "orders": 0
+    },
+    {
+      "hour": 7,
+      "orders": 19
+    },
+    {
+      "hour": 8,
+      "orders": 231
+    },
+    {
+      "hour": 9,
+      "orders": 635
+    },
+    {
+      "hour": 10,
+      "orders": 990
+    },
+    {
+      "hour": 11,
+      "orders": 1018
+    },
+    {
+      "hour": 12,
+      "orders": 1443
+    },
+    {
+      "hour": 13,
+      "orders": 1121
+    },
+    {
+      "hour": 14,
+      "orders": 1018
+    },
+    {
+      "hour": 15,
+      "orders": 989
+    },
+    {
+      "hour": 16,
+      "orders": 579
+    },
+    {
+      "hour": 17,
+      "orders": 286
+    },
+    {
+      "hour": 18,
+      "orders": 82
+    },
+    {
+      "hour": 19,
+      "orders": 67
+    },
+    {
+      "hour": 20,
+      "orders": 9
+    },
+    {
+      "hour": 21,
+      "orders": 0
+    },
+    {
+      "hour": 22,
+      "orders": 0
+    },
+    {
+      "hour": 23,
+      "orders": 0
+    }
+  ],
+  "risk_class_counts": [
+    {
+      "code": 0,
+      "label": "Low Risk",
+      "count": 976
+    },
+    {
+      "code": 1,
+      "label": "Moderate Risk",
+      "count": 2412
+    },
+    {
+      "code": 2,
+      "label": "High Risk",
+      "count": 5099
+    }
+  ],
+  "risk_target_note": "Notebook creates risk_score from hand-authored thresholds plus random noise, then derives risk_level. These are proxy labels, not verified historical returns/cancellations."
+}
